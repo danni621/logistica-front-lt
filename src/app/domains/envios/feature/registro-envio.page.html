@@ -1,0 +1,112 @@
+<div class="encabezado">
+  <div>
+    <h1>Registro de envío</h1>
+    <p class="sub">Admisión, liquidación y facturación. Los campos con * son obligatorios.</p>
+  </div>
+  <button type="button" class="btn btn-secundario" (click)="limpiar()">Limpiar formulario</button>
+</div>
+
+@if (configRecurso.error()) {
+  <div class="alerta error">
+    No fue posible cargar los parámetros tarifarios desde la base de datos.
+    <button type="button" class="btn btn-secundario" (click)="configRecurso.reload()">Reintentar</button>
+  </div>
+}
+
+@if (problema(); as p) {
+  <div class="alerta" [class.error]="p.status !== 422" [class.advertencia]="p.status === 422" role="alert">
+    <strong>{{ p.title }}</strong>
+    @if (p.detail) { <span>{{ p.detail }}</span> }
+    @if (p.codigo) { <code>{{ p.codigo }}</code> }
+  </div>
+}
+
+<form [formGroup]="form" (ngSubmit)="registrar()" class="disposicion" novalidate>
+  <div class="columna-formulario">
+    <app-tercero-form titulo="Remitente (origen) — titular de la factura" prefijo="rem" [grupo]="grupo('remitente')"
+                      [ciudades]="ciudades()" [cargandoCiudades]="ciudadesRecurso.isLoading()" />
+    <app-tercero-form titulo="Destinatario (destino)" prefijo="des" [grupo]="grupo('destinatario')"
+                      [ciudades]="ciudades()" [cargandoCiudades]="ciudadesRecurso.isLoading()" />
+
+    <fieldset class="tarjeta" formGroupName="paquete">
+      <legend>Paquete</legend>
+      <div class="rejilla">
+        <div class="campo">
+          <label for="largo">Largo (m) *</label>
+          <input id="largo" formControlName="largoM" appFiltro="decimal" placeholder="0.40" />
+          @if (errorPaquete('largoM'); as e) { <small class="error">{{ e }}</small> }
+        </div>
+        <div class="campo">
+          <label for="ancho">Ancho (m) *</label>
+          <input id="ancho" formControlName="anchoM" appFiltro="decimal" placeholder="0.30" />
+          @if (errorPaquete('anchoM'); as e) { <small class="error">{{ e }}</small> }
+        </div>
+        <div class="campo">
+          <label for="alto">Alto (m) *</label>
+          <input id="alto" formControlName="altoM" appFiltro="decimal" placeholder="0.20" />
+          @if (errorPaquete('altoM'); as e) { <small class="error">{{ e }}</small> }
+        </div>
+        <div class="campo">
+          <label for="peso">Peso (kg) *</label>
+          <input id="peso" formControlName="pesoKg" appFiltro="decimal" placeholder="4" />
+          @if (errorPaquete('pesoKg'); as e) { <small class="error">{{ e }}</small> }
+        </div>
+        <div class="campo ancho-2">
+          <label for="valor">Valor declarado (COP) *</label>
+          <input id="valor" formControlName="valorDeclarado" appFiltro="digitos" maxlength="10" placeholder="80000" />
+          @if (errorPaquete('valorDeclarado'); as e) {
+            <small class="error">{{ e }}</small>
+          } @else if (config(); as c) {
+            <small class="ayuda">Máximo {{ c.topeValorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</small>
+          }
+        </div>
+      </div>
+      <p class="volumen" [class.excedido]="form.controls.paquete.hasError('volumen')">
+        Volumen calculado:
+        <strong>{{ volumen() === null ? '—' : (volumen() | number: '1.0-6') + ' m³' }}</strong>
+        @if (config(); as c) { <span> / límite {{ c.limiteVolumenM3 | number: "1.0-3" }} m³</span> }
+      </p>
+    </fieldset>
+  </div>
+
+  <aside class="tarjeta resumen" aria-live="polite">
+    <h2>Liquidación</h2>
+    @switch (resultado().estado) {
+      @case ('incompleto') {
+        <p class="vacio">
+          {{ configRecurso.isLoading() ? 'Cargando parámetros…' : 'Diligencie medidas, peso y valor declarado para ver el cálculo en tiempo real.' }}
+        </p>
+      }
+      @case ('bloqueado') {
+        @if (resultado(); as r) {
+          @if (r.estado === 'bloqueado') {
+            <div class="alerta error bloqueo"><strong>Venta bloqueada</strong><span>{{ r.mensaje }}</span></div>
+          }
+        }
+      }
+      @case ('ok') {
+        @if (liquidacion(); as l) {
+          <dl>
+            <dt>Valor bruto (por peso)</dt>
+            <dd>{{ l.valorBruto | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</dd>
+            @if (l.kgAdicionales > 0) {
+              <dt class="detalle">Incluye {{ l.kgAdicionales }} kg adicional(es)</dt><dd></dd>
+            }
+            <dt>Recargo valor declarado ({{ l.porcentajeValorDeclarado | number: '1.1-2' }} %)</dt>
+            <dd>{{ l.cargoValorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</dd>
+            <dt class="separador">Subtotal</dt>
+            <dd class="separador">{{ l.subtotal | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</dd>
+            <dt>IVA ({{ l.porcentajeIva | number: '1.0-2' }} %)</dt>
+            <dd>{{ l.iva | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</dd>
+            <dt class="total">Total a pagar</dt>
+            <dd class="total">{{ l.total | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</dd>
+          </dl>
+        }
+      }
+    }
+    <p class="nota">Pre-cálculo informativo con los parámetros vigentes en BD. El servidor recalcula y valida al registrar.</p>
+    <button type="submit" class="btn btn-primario bloque" [disabled]="enviando()">
+      {{ enviando() ? 'Registrando…' : 'Registrar venta' }}
+    </button>
+  </aside>
+</form>

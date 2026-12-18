@@ -1,0 +1,91 @@
+@let g = grupo();
+<fieldset class="tarjeta" [formGroup]="g">
+  <legend>{{ titulo() }}</legend>
+
+  <div class="rejilla">
+    <div class="campo">
+      <label [for]="id('tipoDocumento')">Tipo de documento *</label>
+      <select [id]="id('tipoDocumento')" formControlName="tipoDocumento">
+        <option value="" disabled>Seleccione…</option>
+        @for (t of tiposDocumento; track t.valor) {
+          <option [value]="t.valor">{{ t.etiqueta }}</option>
+        }
+      </select>
+      @if (mostrarError(g.controls.tipoDocumento)) {
+        <small class="error">{{ mensaje(g.controls.tipoDocumento, 'El tipo de documento') }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('numeroDocumento')">Número de documento *</label>
+      <input [id]="id('numeroDocumento')" formControlName="numeroDocumento" [appFiltro]="filtroDocumento()" maxlength="15" />
+      @if (mostrarError(g.controls.numeroDocumento)) {
+        <small class="error">{{ mensaje(g.controls.numeroDocumento, 'El número de documento') }}</small>
+      } @else {
+        <small class="ayuda">{{ ayudaDocumento() }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('primerNombre')">Primer nombre *</label>
+      <input [id]="id('primerNombre')" formControlName="primerNombre" appFiltro="letras" maxlength="50" />
+      @if (mostrarError(g.controls.primerNombre)) {
+        <small class="error">{{ mensaje(g.controls.primerNombre, 'El primer nombre', 'Solo letras (se admiten tildes y ñ).') }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('segundoNombre')">Segundo nombre</label>
+      <input [id]="id('segundoNombre')" formControlName="segundoNombre" appFiltro="letras" maxlength="50" />
+      @if (mostrarError(g.controls.segundoNombre)) {
+        <small class="error">{{ mensaje(g.controls.segundoNombre, 'El segundo nombre', 'Solo letras (se admiten tildes y ñ).') }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('primerApellido')">Primer apellido *</label>
+      <input [id]="id('primerApellido')" formControlName="primerApellido" appFiltro="letras" maxlength="50" />
+      @if (mostrarError(g.controls.primerApellido)) {
+        <small class="error">{{ mensaje(g.controls.primerApellido, 'El primer apellido', 'Solo letras (se admiten tildes y ñ).') }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('segundoApellido')">Segundo apellido</label>
+      <input [id]="id('segundoApellido')" formControlName="segundoApellido" appFiltro="letras" maxlength="50" />
+      @if (mostrarError(g.controls.segundoApellido)) {
+        <small class="error">{{ mensaje(g.controls.segundoApellido, 'El segundo apellido', 'Solo letras (se admiten tildes y ñ).') }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('codigoCiudad')">Ciudad *</label>
+      <select [id]="id('codigoCiudad')" formControlName="codigoCiudad">
+        <option value="" disabled>{{ cargandoCiudades() ? 'Cargando…' : 'Seleccione…' }}</option>
+        @for (c of ciudades(); track c.codigo) {
+          <option [value]="c.codigo">{{ c.nombre }} — {{ c.departamento }}</option>
+        }
+      </select>
+      @if (mostrarError(g.controls.codigoCiudad)) {
+        <small class="error">{{ mensaje(g.controls.codigoCiudad, 'La ciudad') }}</small>
+      }
+    </div>
+
+    <div class="campo ancho-2">
+      <label [for]="id('direccion')">Dirección *</label>
+      <input [id]="id('direccion')" formControlName="direccion" appFiltro="direccion" maxlength="120"
+             placeholder="Ej.: Calle 26 # 68C-61" />
+      @if (mostrarError(g.controls.direccion)) {
+        <small class="error">{{ mensaje(g.controls.direccion, 'La dirección', 'Solo letras, números, espacios y # - . ,') }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label [for]="id('telefono')">Teléfono *</label>
+      <input [id]="id('telefono')" formControlName="telefono" appFiltro="digitos" maxlength="10" />
+      @if (mostrarError(g.controls.telefono)) {
+        <small class="error">{{ mensaje(g.controls.telefono, 'El teléfono', 'Solo dígitos, entre 7 y 10, sin espacios.') }}</small>
+      }
+    </div>
+  </div>
+</fieldset>

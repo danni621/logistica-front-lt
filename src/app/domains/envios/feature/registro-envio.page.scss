@@ -1,0 +1,20 @@
+.encabezado { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.sub { margin: .25rem 0 0; color: var(--c-texto-suave); }
+.disposicion { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; }
+.columna-formulario { display: grid; gap: 1.25rem; }
+.resumen { position: sticky; top: 5rem; }
+.resumen h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: .45rem .75rem; margin: 0 0 1rem; }
+dt { color: var(--c-texto-suave); }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.detalle { font-size: .82rem; font-style: italic; }
+.separador { border-top: 1px dashed var(--c-borde); padding-top: .45rem; }
+.total { font-size: 1.15rem; font-weight: 700; color: var(--c-primario); border-top: 2px solid var(--c-primario); padding-top: .5rem; }
+.vacio, .nota { color: var(--c-texto-suave); font-size: .88rem; }
+.volumen { margin: .75rem 0 0; font-size: .92rem; }
+.volumen.excedido { color: var(--c-error); font-weight: 600; }
+.bloqueo { margin-bottom: 1rem; }
+@media (max-width: 960px) {
+  .disposicion { grid-template-columns: 1fr; }
+  .resumen { position: static; }
+}
