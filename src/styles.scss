@@ -94,3 +94,11 @@ table.grid { width: 100%; border-collapse: collapse; font-size: .9rem; }
   .documento { border: 0; padding: 0; max-width: none; }
   .doc-tabla tr.total td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Sellos de la factura */
+.sello { justify-self: end; margin-top: .3rem; font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: .15rem .5rem;
+  border-radius: 4px; border: 1px solid currentColor; color: var(--c-texto-suave); }
+.sello.contingencia { color: #9a6700; }
+.sello.PendienteDian { color: #9a6700; }
+.sello.Aceptada { color: var(--c-exito); }
+.sello.Rechazada { color: var(--c-error); }

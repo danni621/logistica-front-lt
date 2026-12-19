@@ -68,6 +68,39 @@ export interface TerceroDetalle extends Omit<Tercero, 'tipoDocumento'> {
   ciudad: string;
 }
 
+export type EstadoFactura = 'PendienteDian' | 'Aceptada' | 'Rechazada';
+
+export interface Factura {
+  numeroFactura: string;
+  prefijo: string;
+  numero: number;
+  numeroResolucion: string;
+  rangoDesde: number;
+  rangoHasta: number;
+  vigenciaDesde: string; // yyyy-MM-dd
+  vigenciaHasta: string;
+  esContingencia: boolean;
+  estado: EstadoFactura;
+}
+
+export type EstadoResolucion = 'EnUso' | 'Disponible' | 'Agotada' | 'Vencida' | 'NoVigenteAun' | 'Inactiva';
+
+export interface ResolucionEstado {
+  numeroResolucion: string;
+  prefijo: string;
+  rangoDesde: number;
+  rangoHasta: number;
+  ultimoNumeroUsado: number;
+  disponibles: number;
+  porcentajeConsumo: number;
+  vigenciaDesde: string;
+  vigenciaHasta: string;
+  activa: boolean;
+  esContingencia: boolean;
+  estado: EstadoResolucion;
+  alerta: boolean;
+}
+
 export interface EnvioDetalle {
   numeroRemesa: number;
   fechaRegistro: string;
@@ -77,10 +110,12 @@ export interface EnvioDetalle {
   paquete: Paquete & { volumenM3: number };
   liquidacion: Liquidacion;
   titularFactura: TerceroDetalle;
+  factura: Factura | null;
 }
 
 export interface EnvioResumen {
   numeroRemesa: number;
+  numeroFactura: string | null;
   fechaRegistro: string;
   ciudadOrigen: string;
   direccionOrigen: string;

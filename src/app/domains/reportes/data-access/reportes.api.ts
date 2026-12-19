@@ -1,7 +1,7 @@
 import { httpResource } from '@angular/common/http';
 import { Injectable, Signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
-import { EnvioResumen, Pagina } from '../../envios/domain/modelos';
+import { EnvioResumen, Pagina, ResolucionEstado } from '../../envios/domain/modelos';
 
 @Injectable({ providedIn: 'root' })
 export class ReportesApi {
@@ -11,5 +11,9 @@ export class ReportesApi {
       url: `${environment.apiUrl}/reportes/ventas`,
       params: { pagina: pagina(), tamanoPagina },
     }));
+  }
+
+  resolucionesRecurso() {
+    return httpResource<ResolucionEstado[]>(() => `${environment.apiUrl}/facturacion/resoluciones`, { defaultValue: [] });
   }
 }

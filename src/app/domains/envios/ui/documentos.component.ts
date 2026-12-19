@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { EnvioDetalle } from '../domain/modelos';
+import { EnvioDetalle, EstadoFactura } from '../domain/modelos';
 
 /** Remesa (guía de transporte): datos completos del envío, sin valores de facturación. */
 @Component({
@@ -70,9 +70,11 @@ export class DocumentoRemesaComponent {
       <header class="doc-encabezado">
         <div><span class="logo">▣</span> <strong>Logística Envíos S.A.S.</strong><br /><small>NIT 900.000.000-1 · Responsable de IVA</small></div>
         <div class="doc-titulo">
-          <span>FACTURA DE VENTA N.º</span>
-          <strong class="numero">FV-{{ e.numeroRemesa }}</strong>
-          <small>{{ e.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}</small>
+          <span>FACTURA ELECTRÓNICA DE VENTA N.º</span>
+          <strong class="numero">{{ e.factura?.numeroFactura ?? 'Sin numeración' }}</strong>
+          <small>{{ e.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }} · Remesa {{ e.numeroRemesa }}</small>
+          @if (e.factura?.esContingencia) { <span class="sello contingencia">CONTINGENCIA</span> }
+          @if (e.factura; as f) { <span class="sello" [class]="f.estado">{{ estados[f.estado] }}</span> }
         </div>
       </header>
       <section class="doc-partes una">
@@ -102,10 +104,23 @@ export class DocumentoRemesaComponent {
           <tr class="total"><td>TOTAL A PAGAR</td><td class="num">{{ l.total | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td></tr>
         </tfoot>
       </table>
+      @if (e.factura; as f) {
+        <p class="doc-legal">
+          Autorización de numeración de facturación electrónica DIAN N.º {{ f.numeroResolucion }}
+          del {{ f.vigenciaDesde | date: 'dd/MM/yyyy' : 'UTC' }}, prefijo {{ f.prefijo }}, rango {{ f.rangoDesde }} al {{ f.rangoHasta }},
+          vigente hasta el {{ f.vigenciaHasta | date: 'dd/MM/yyyy' : 'UTC' }}{{ f.esContingencia ? ' (resolución de contingencia)' : '' }}.
+          CUFE: se asigna cuando la DIAN valida el documento.
+        </p>
+      }
       <p class="doc-legal">Factura emitida a nombre del remitente. Representación gráfica para el ejercicio técnico.</p>
     </article>
   `,
 })
 export class DocumentoFacturaComponent {
   readonly envio = input.required<EnvioDetalle>();
+  protected readonly estados: Record<EstadoFactura, string> = {
+    PendienteDian: 'Pendiente de validación DIAN',
+    Aceptada: 'Validada por la DIAN',
+    Rechazada: 'Rechazada por la DIAN',
+  };
 }
