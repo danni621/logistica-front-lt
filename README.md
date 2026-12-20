@@ -2,7 +2,7 @@
 
 SPA de **admisión, liquidación, facturación y consulta de envíos** (prueba técnica de Líder Técnico Full Stack).
 
-> ⚙️ API .NET 10 hexagonal, base de datos y Anexo 2 (arquitectura AWS): **{{BACK_URL}}**
+> ⚙️ API .NET 10 hexagonal, base de datos y Anexo 2 (arquitectura AWS): **https://github.com/danni621/logistica-back-lt**
 
 | Registro con liquidación reactiva | Factura con numeración DIAN | Reporte y resoluciones DIAN |
 |---|---|---|
@@ -23,7 +23,7 @@ Las contraseñas se guardan con **PBKDF2-HMAC-SHA512** (210.000 iteraciones y sa
 ## 2. Requisitos
 
 - Node.js **20.19+ / 22.12+ / 24** y npm
-- La API en ejecución en `http://localhost:5080` (ver el [repositorio del backend]({{BACK_URL}}))
+- La API en ejecución en `http://localhost:5080` (ver el [repositorio del backend](https://github.com/danni621/logistica-back-lt))
 
 ## 3. Ejecución
 
