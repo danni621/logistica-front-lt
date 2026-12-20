@@ -6,9 +6,6 @@ SPA de **admisión, liquidación, facturación y consulta de envíos** (prueba t
 
 > ⚙️ API .NET 10 hexagonal, base de datos y Anexo 2 (arquitectura AWS): **https://github.com/danni621/logistica-back-lt**
 
-| Registro con liquidación reactiva | Factura con numeración DIAN | Reporte y resoluciones DIAN |
-|---|---|---|
-| ![Registro](docs/capturas/registro.png) | ![Factura](docs/capturas/factura.png) | ![Reporte](docs/capturas/reporte.png) |
 
 ---
 
