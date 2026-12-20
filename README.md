@@ -1,5 +1,7 @@
 # Logística Web: Angular 22 · DDD · Signals · JWT
 
+[![CI](https://github.com/danni621/logistica-front-lt/actions/workflows/ci.yml/badge.svg)](https://github.com/danni621/logistica-front-lt/actions/workflows/ci.yml) ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031) ![Signals](https://img.shields.io/badge/estado-Signals-f5a623) ![DDD](https://img.shields.io/badge/arquitectura-DDD-0b7285)
+
 SPA de **admisión, liquidación, facturación y consulta de envíos** (prueba técnica de Líder Técnico Full Stack).
 
 > ⚙️ API .NET 10 hexagonal, base de datos y Anexo 2 (arquitectura AWS): **https://github.com/danni621/logistica-back-lt**
